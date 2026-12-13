@@ -12,6 +12,22 @@
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<style>
+			/* Homepage background: keep the content panels opaque for readability. */
+			body {
+				isolation: isolate;
+			}
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				background: linear-gradient(180deg, rgba(5, 12, 27, .53), rgba(5, 12, 27, .67)), url("images/jwst-background.webp") center 48% / cover no-repeat;
+			}
+			#header p, #footer, #footer .copyright {
+				color: rgba(255, 255, 255, .92);
+			}
+
 			/* Group only: keep the original Stellar layout elsewhere. */
 			#third .group-grid {
 				display: grid;
